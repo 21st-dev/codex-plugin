@@ -1,6 +1,6 @@
 {
   "name": "21st",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "description": "Find and build UI, and create editable product videos from your project with 21st tools.",
   "author": {
     "name": "21st.dev",
@@ -12,8 +12,13 @@
   "keywords": [
     "react",
     "shadcn",
+    "tailwind",
     "ui",
+    "ui components",
     "components",
+    "design",
+    "landing page",
+    "templates",
     "video",
     "remotion",
     "mcp",
@@ -23,7 +28,7 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "21st",
-    "shortDescription": "Build UI and editable product videos",
+    "shortDescription": "Build UI and product videos",
     "longDescription": "Find and install React components, build project-aware UI, and create product videos with a live editor, reusable video blocks, visual checks, variants, and export.",
     "developerName": "21st.dev",
     "category": "Developer Tools",
