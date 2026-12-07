@@ -89,8 +89,8 @@ exact callback Codex displays, as described in [OAuth client registration and ca
 
 ## Bundled workflows
 
-The shared source pack contains eight skills: `21st-cli-use`, `21st-ai`,
-`21st-registry`, `21st-design-sync`, `21st-ui-build`, `21st-ui-explore`,
+The shared source pack contains nine skills: `21st-cli-use`, `21st-ai`,
+`21st-registry`, `21st-design-sync`, `21st-ui-reference`, `21st-ui-build`, `21st-ui-explore`,
 `21st-ui-review`, and `21st-video`. `21st-cli-use` retains the existing
 component search/install flow. `21st-video` discovers video blocks, creates a
 project, opens the editor, applies revision-aware ops, uploads real assets,
