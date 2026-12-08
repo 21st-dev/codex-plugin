@@ -3,7 +3,19 @@
     "21st": {
       "type": "http",
       "url": "https://21st.dev/api/mcp",
-      "bearer_token_env_var": "API_KEY_21ST"
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://clerk.21st.dev/oauth/authorize",
+            "tokenUrl": "https://clerk.21st.dev/oauth/token",
+            "registrationUrl": "https://clerk.21st.dev/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }

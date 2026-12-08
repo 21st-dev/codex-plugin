@@ -63,9 +63,19 @@ handoff, allowing the separate editor browser to edit and export the same
 project. The browser session is scoped to that project; account actions such
 as sharing or creating another project still require Clerk sign-in.
 
-The compatibility `.mcp.json` retains API-key support for older loaders. It
-reads `API_KEY_21ST` and sends it as a bearer token. Current portable loaders
-use `mcp.json` and OAuth. A manual API-key MCP server can use this Codex config:
+The compatibility `.mcp.json` declares OAuth under
+`extensions["com.openai"].auth`, with 21st's sign-in endpoints and dynamic
+client registration. That is what OpenAI's directory reads, and it does not
+accept a remote server entry with an API key, a fixed bearer token or headers.
+The portable `mcp.json` stays at the type and the url: with an `extensions`
+block in it, Codex (0.156 and 0.174) drops the server.
+
+For the directory, `pnpm plugin:zip` writes a Codex-format ZIP without the
+portable manifest, so the directory reads `.mcp.json` and the overlay. Upload
+that file, not a ZIP of this folder.
+
+Someone who wants to use an API key instead adds the server by hand in their
+own Codex config:
 
 ```toml
 [mcp_servers.21st]

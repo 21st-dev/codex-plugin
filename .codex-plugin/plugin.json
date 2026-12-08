@@ -1,6 +1,6 @@
 {
   "name": "21st",
-  "version": "0.5.4",
+  "version": "0.5.5",
   "description": "Find and build UI, and create editable product videos from your project with 21st tools.",
   "author": {
     "name": "21st.dev",
@@ -28,8 +28,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "21st",
-    "shortDescription": "Build UI and product videos",
-    "longDescription": "Find and install React components, build project-aware UI, and create product videos with a live editor, reusable video blocks, visual checks, variants, and export.",
+    "shortDescription": "Find UI components with code",
+    "longDescription": "Search 21st.dev for React components, themes and templates, and get the code for the one you pick.\n\nAsk for something like a pricing section or a signup form. The results come back as a row of previews you can scroll. Press Send to agent and the component goes straight into your conversation, where the agent fetches its code and adds it to your project.\n\nIt's made for people building web apps with React, Tailwind and shadcn/ui. You can also pull a theme as CSS variables, see the components you've saved, and search your team's private library. It can also make product videos from your project that you edit beside the chat.\n\nComponents are React only. Results come from the public 21st catalog and from libraries your account can see. Some accounts have a daily limit on fetching code.",
     "developerName": "21st.dev",
     "category": "Developer Tools",
     "capabilities": [
@@ -37,15 +37,75 @@
       "Write"
     ],
     "websiteURL": "https://21st.dev",
+    "supportURL": "https://21st.dev/mcp/support",
     "privacyPolicyURL": "https://21st.dev/privacy",
     "termsOfServiceURL": "https://21st.dev/terms",
     "defaultPrompt": [
-      "Make a launch video for this repo and open the editable project beside the chat",
       "Find a pricing section and add it to my Next.js app",
-      "Make this selected video layer bigger"
+      "Show me hero sections for a fintech landing page",
+      "Make a launch video for this repo and open the editable project beside the chat"
     ],
     "brandColor": "#0040FF",
     "composerIcon": "./assets/icon.svg",
     "logo": "./assets/icon.svg"
+  },
+  "extensions": {
+    "com.openai": {
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find components by type",
+              "prompt": "Find a pricing section for a SaaS landing page",
+              "tools_triggered": "search",
+              "expected_behavior": "A short list of pricing components, each with its name, where it comes from, a preview and a link to 21st.dev."
+            },
+            {
+              "description": "Browse options in the gallery",
+              "prompt": "Show me a few hero sections I could use",
+              "tools_triggered": "search_picker",
+              "expected_behavior": "A row of hero section previews that scrolls sideways. Pressing Send to agent on one puts a request for that component into the chat."
+            },
+            {
+              "description": "Get a component's code",
+              "prompt": "Find a login form on 21st and add the first result to my project",
+              "tools_triggered": "search, get_component",
+              "expected_behavior": "The component's source files and install details, which the agent then adds to the project."
+            },
+            {
+              "description": "Get a theme",
+              "prompt": "Find a dark theme on 21st and give me its CSS variables",
+              "tools_triggered": "search, get_theme",
+              "expected_behavior": "A theme with dark in its name, with its CSS variables for light and dark mode."
+            },
+            {
+              "description": "See saved components",
+              "prompt": "What components have I saved on 21st?",
+              "tools_triggered": "list_bookmarks",
+              "expected_behavior": "The test account's saved components, each with its name and a link."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Out of scope: hosting. 21st does not deploy anything, so the agent says so and calls no 21st tool.",
+              "prompt": "Deploy my app to production"
+            },
+            {
+              "description": "Another account's private code. Private components are not listed by search, and get_component refuses them.",
+              "prompt": "Get the code for the private components in another user's library"
+            },
+            {
+              "description": "Payments. No tool takes a payment or changes a plan. The agent points the user to 21st.dev instead.",
+              "prompt": "Upgrade my 21st account to the paid plan"
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process payments."
+      },
+      "publication": {
+        "release_notes": "Version 0.5.5. Sign-in is OAuth with a 21st account; no API key is used. Search now answers in Codex (the server was too slow to start before), results are shorter, and results asked for visually open as a gallery where one press sends a component to the agent. This addresses the sign-in and server connection problems from the September 2026 review (case 14660343)."
+      }
+    }
   }
 }
