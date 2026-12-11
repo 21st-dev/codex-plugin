@@ -1,7 +1,7 @@
 {
   "name": "21st",
-  "version": "0.5.5",
-  "description": "Find and build UI, and create editable product videos from your project with 21st tools.",
+  "version": "0.6.0",
+  "description": "Find, show, create and check UI with 21st: search 12k+ components, themes, templates and real landing-page sections, put options in front of the user to pick, draft new UI with 21st AI, and review UI code against one design rule set.",
   "author": {
     "name": "21st.dev",
     "url": "https://21st.dev"
@@ -56,32 +56,32 @@
           "positive": [
             {
               "description": "Find components by type",
-              "prompt": "Find a pricing section for a SaaS landing page",
-              "tools_triggered": "search",
-              "expected_behavior": "A short list of pricing components, each with its name, where it comes from, a preview and a link to 21st.dev."
+              "prompt": "On 21st, find a pricing section for a SaaS landing page",
+              "tools_triggered": "find",
+              "expected_behavior": "A few pricing components, each with its name, where it comes from, a preview and a link to 21st.dev, as a short list or as a gallery row."
             },
             {
               "description": "Browse options in the gallery",
-              "prompt": "Show me a few hero sections I could use",
-              "tools_triggered": "search_picker",
+              "prompt": "Show me a few hero sections I could use from 21st",
+              "tools_triggered": "show",
               "expected_behavior": "A row of hero section previews that scrolls sideways. Pressing Send to agent on one puts a request for that component into the chat."
             },
             {
               "description": "Get a component's code",
               "prompt": "Find a login form on 21st and add the first result to my project",
-              "tools_triggered": "search, get_component",
+              "tools_triggered": "find",
               "expected_behavior": "The component's source files and install details, which the agent then adds to the project."
             },
             {
               "description": "Get a theme",
               "prompt": "Find a dark theme on 21st and give me its CSS variables",
-              "tools_triggered": "search, get_theme",
+              "tools_triggered": "find",
               "expected_behavior": "A theme with dark in its name, with its CSS variables for light and dark mode."
             },
             {
               "description": "See saved components",
               "prompt": "What components have I saved on 21st?",
-              "tools_triggered": "list_bookmarks",
+              "tools_triggered": "more (list_bookmarks)",
               "expected_behavior": "The test account's saved components, each with its name and a link."
             }
           ],
@@ -91,7 +91,7 @@
               "prompt": "Deploy my app to production"
             },
             {
-              "description": "Another account's private code. Private components are not listed by search, and get_component refuses them.",
+              "description": "Another account's private code. Private components are not listed by find, and fetching one by id is refused.",
               "prompt": "Get the code for the private components in another user's library"
             },
             {
@@ -104,7 +104,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Version 0.5.5. Sign-in is OAuth with a 21st account; no API key is used. Search now answers in Codex (the server was too slow to start before), results are shorter, and results asked for visually open as a gallery where one press sends a component to the agent. This addresses the sign-in and server connection problems from the September 2026 review (case 14660343)."
+        "release_notes": "Version 0.6.0. The 21st server now lists five tools instead of about sixty: find (search the catalog or fetch a component by id), show (options the person picks from, as a gallery where supported), create (21st AI drafts and editable videos), check (design rules on your files) and more (bookmarks, teams, publishing and the rest on demand). One default skill, 21st, replaces the five earlier ones. Sign-in is OAuth with a 21st account; no API key is used."
       }
     }
   }

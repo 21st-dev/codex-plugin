@@ -1,7 +1,10 @@
 # 21st Codex plugin
 
-Find and install React components, build project-aware UI, and make editable
-product videos with the 21st MCP server. The video workflow uses the coding
+Find, show, create and check UI with 21st: search 12k+ components, themes,
+templates and real landing-page sections, put options in front of the user to
+pick, draft new UI with 21st AI, and review UI code against one design rule
+set. It also makes editable product
+videos with the 21st MCP server. The video workflow uses the coding
 agent's own reasoning and the same project operations as the web editor.
 
 ## Local testing
@@ -99,14 +102,16 @@ exact callback Codex displays, as described in [OAuth client registration and ca
 
 ## Bundled workflows
 
-The shared source pack contains nine skills: `21st-cli-use`, `21st-ai`,
-`21st-registry`, `21st-design-sync`, `21st-ui-reference`, `21st-ui-build`, `21st-ui-explore`,
-`21st-ui-review`, and `21st-video`. `21st-cli-use` retains the existing
-component search/install flow. `21st-video` discovers video blocks, creates a
-project, opens the editor, applies revision-aware ops, uploads real assets,
-checks frames, proposes variants, and exports.
+The shared source pack contains the default `21st` skill (find, show,
+create and check UI, build in the project's own language) and four optional packs:
+`21st-registry`, `21st-design-sync`, `21st-video` and `21st-ai`. `21st-video`
+discovers video blocks, creates a project, opens the editor, applies
+revision-aware ops, uploads real assets, checks frames, proposes variants, and
+exports.
 
-Video authoring uses `video_list_blocks`, `video_search_blocks`,
+The server lists `find`, `show`, `create`, `check` and `more`. A video starts
+with `create {type: "video"}` (create, read and edit the project); the other
+video tools are reached through `more {tool, arguments}`: `video_list_blocks`, `video_search_blocks`,
 `video_create_project`, `video_get_doc`, `video_apply_ops`,
 `video_propose_variants`, `video_upload_asset`, `video_finalize_asset`, `video_snapshot`,
 `video_export`, and `video_export_status` when offered by the connected
