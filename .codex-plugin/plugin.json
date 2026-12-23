@@ -1,28 +1,25 @@
 {
   "name": "21st",
-  "version": "0.6.2",
-  "description": "Find, show, create and check UI with 21st: search 12k+ components, themes, templates and real landing-page sections, put options in front of the user to pick, draft new UI with 21st AI, and review UI code against one design rule set.",
+  "version": "0.7.0",
+  "description": "Find real UI components, themes and landing page sections with their code, pick from previews, check UI code against one set of design rules, and draw screens on canvases with the 21st CLI.",
   "author": {
     "name": "21st.dev",
     "url": "https://21st.dev"
   },
   "homepage": "https://21st.dev",
   "repository": "https://github.com/21st-dev/codex-plugin",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "keywords": [
+    "21st",
     "react",
     "shadcn",
     "tailwind",
     "ui",
-    "ui components",
-    "components",
+    "ui-components",
     "design",
-    "landing page",
+    "landing-page",
     "templates",
-    "video",
-    "remotion",
-    "mcp",
-    "cli"
+    "mcp"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
@@ -104,7 +101,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Version 0.6.2 guides agents through local project setup with a logo when the CLI supports it."
+        "release_notes": "Version 0.7.0 adds a workflow for drawing screens on 21st canvases with the 21st CLI, before and after pictures in pull requests, and a shorter set of skills."
       }
     }
   }

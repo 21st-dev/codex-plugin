@@ -1,13 +1,88 @@
-# 21st Codex plugin
+<p align="center">
+  <a href="https://21st.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/logo-dark.svg"><img src="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/logo-light.svg" height="32" alt="21st"></picture></a>
+</p>
 
-Find, show, create and check UI with 21st: search 12k+ components, themes,
-templates and real landing-page sections, put options in front of the user to
-pick, draft new UI with 21st AI, and review UI code against one design rule
-set. It also makes editable product
-videos with the 21st MCP server. The video workflow uses the coding
+<p align="center">
+  <a href="https://21st.dev"><img src="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/marks.png" width="152" alt=""></a>
+</p>
+
+<h1 align="center">21st for Codex</h1>
+
+<p align="center">
+  Codex finds real interfaces with their code, shows you options
+  and checks the UI it wrote.
+</p>
+
+<p align="center">
+  <a href="https://21st.dev">Open 21st</a> ·
+  <a href="https://21st.dev/docs">Docs</a> ·
+  <a href="https://x.com/i/chat/group_join/g2131617220790821258/8G9mRT8ILp">Community on X</a> ·
+  <a href="https://21st.dev/mcp/support">Support</a>
+</p>
+
+<p>
+  <a href="https://21st.dev/docs/inspiration">
+    <picture>
+      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/inspiration-phone.webp">
+      <img src="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/inspiration.webp" width="100%" alt="Searching 21st for the moment “Send invitations”. One result is picked and saved to Personal Taste.">
+    </picture>
+  </a>
+</p>
+
+Find real UI components, themes, templates and landing page sections with
+their code, put options in front of the user to pick, check UI code against one
+design rule set, and draw screens on canvases with the 21st CLI. It also makes
+editable product videos with the 21st MCP server. The video workflow uses the coding
 agent's own reasoning and the same project operations as the web editor.
 
-## Local testing
+## Install
+
+```bash
+codex plugin marketplace add 21st-dev/codex-plugin
+codex plugin add 21st@21st
+```
+
+Connect your 21st account when Codex asks. Then try: "Find a pricing section on
+21st and add it to this page".
+
+Canvases and Taste come from the 21st CLI. One command adds them:
+
+```bash
+npx -y @21st-dev/cli@latest setup
+```
+
+<p>
+  <a href="https://21st.dev/docs/canvas">
+    <picture>
+      <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/iteration-phone.webp">
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/iteration.webp">
+      <img src="https://raw.githubusercontent.com/serafimcloud/21st/main/.github/assets/iteration-loop.webp" width="100%" alt="Two directions of a launch page side by side on a canvas. A comment on the second one asks for a smaller headline, and version 2 follows.">
+    </picture>
+  </a>
+</p>
+
+## Bundled workflows
+
+The shared source pack contains the default `21st` skill (find, show,
+draw and check UI, build in the project's own language) and three optional packs:
+`21st-registry`, `21st-design-sync` and `21st-video`. `21st-video`
+discovers video blocks, creates a project, opens the editor, applies
+revision-aware ops, uploads real assets, checks frames, proposes variants, and
+exports.
+
+The server lists `find`, `show`, `check` and `more`, and `create` for accounts
+with 21st AI. The video tools are reached through `more {tool, arguments}`: `video_list_blocks`, `video_search_blocks`,
+`video_create_project`, `video_get_doc`, `video_apply_ops`,
+`video_propose_variants`, `video_upload_asset`, `video_finalize_asset`, `video_snapshot`,
+`video_export`, and `video_export_status` when offered by the connected
+server. Each tool works without a widget; the real editor opens in the
+in-app browser. Tool availability is checked before starting a workflow.
+
+## Working on this plugin
+
+The rest is for people who change the plugin.
+
+### Local testing
 
 The monorepo marketplace is `.agents/plugins/marketplace.json` at the repo
 root. It points to this directory, `distribution/codex-plugin`, so there is
@@ -40,7 +115,7 @@ has reloaded its tools. See the [official plugin packaging documentation](https:
 The offline checks validate packaging; they do not establish successful
 installation, OAuth, editor iframe behavior, or rendering in the actual host.
 
-## Standalone marketplace
+### Standalone marketplace
 
 The dedicated public repository mirrors this directory when explicitly
 released. Its `.agents/plugins/marketplace.json` points to `./`. Add the
@@ -56,7 +131,7 @@ For a local package-only source, use
 See [Add a marketplace from the CLI](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli).
 No public submission is performed by this package or its build/check commands.
 
-## Auth and editor handoff
+### Auth and editor handoff
 
 The portable `mcp.json` connects to `https://21st.dev/api/mcp` using
 `streamable-http` without embedding credentials. The repo marketplace uses
@@ -100,25 +175,7 @@ unchanged; successful login stores OAuth credentials. `--no-browser` supports
 manual authorization and callback entry. Pre-registered clients must use the
 exact callback Codex displays, as described in [OAuth client registration and callbacks](https://learn.chatgpt.com/docs/extend/mcp#oauth-client-registration-and-callbacks).
 
-## Bundled workflows
-
-The shared source pack contains the default `21st` skill (find, show,
-create and check UI, build in the project's own language) and four optional packs:
-`21st-registry`, `21st-design-sync`, `21st-video` and `21st-ai`. `21st-video`
-discovers video blocks, creates a project, opens the editor, applies
-revision-aware ops, uploads real assets, checks frames, proposes variants, and
-exports.
-
-The server lists `find`, `show`, `create`, `check` and `more`. A video starts
-with `create {type: "video"}` (create, read and edit the project); the other
-video tools are reached through `more {tool, arguments}`: `video_list_blocks`, `video_search_blocks`,
-`video_create_project`, `video_get_doc`, `video_apply_ops`,
-`video_propose_variants`, `video_upload_asset`, `video_finalize_asset`, `video_snapshot`,
-`video_export`, and `video_export_status` when offered by the connected
-server. Each tool works without a widget; the real editor opens in the
-in-app browser. Tool availability is checked before starting a workflow.
-
-## Layout
+### Layout
 
 ```text
 plugin.json                       # portable identity + OpenAI presentation
