@@ -1,7 +1,7 @@
 {
   "name": "21st",
-  "version": "0.7.0",
-  "description": "Give your agent taste. Find real UI components, themes and landing page sections with their code, pick from previews, check UI code against one set of design rules, and draw screens on canvases with the 21st CLI.",
+  "version": "0.7.1",
+  "description": "Give your agent taste. Find real UI components, themes and landing page sections with their code, pick from previews, check UI code against one set of design rules, and draw screens on canvases.",
   "author": {
     "name": "21st.dev",
     "url": "https://21st.dev"
@@ -101,7 +101,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Version 0.7.0 adds a workflow for drawing screens on 21st canvases with the 21st CLI, before and after pictures in pull requests, and a shorter set of skills."
+        "release_notes": "Version 0.7.1 draws canvases through the 21st MCP server, so they need nothing installed."
       }
     }
   }
