@@ -47,8 +47,9 @@ codex plugin add 21st@21st
 Connect your 21st account when Codex asks. Then try: "Find a pricing section on
 21st and add it to this page".
 
-Taste, and canvases drawn from files on your computer, come from the 21st CLI.
-One command adds them:
+Your agent reads the Taste you saved on 21st.dev through this plugin. Notes kept
+in a project's folder, and canvases drawn from files on your computer, come from
+the 21st CLI. One command adds them:
 
 ```bash
 npx -y @21st-dev/cli@latest setup
@@ -73,7 +74,7 @@ discovers video blocks, creates a project, opens the editor, applies
 revision-aware ops, uploads real assets, checks frames, proposes variants, and
 exports.
 
-The server lists `find`, `show`, `create`, `check` and `more`. The video tools are reached through `more {tool, arguments}`: `video_list_blocks`, `video_search_blocks`,
+The server lists `find`, `show`, `create`, `check`, `taste_recall` and `more`. The video tools are reached through `more {tool, arguments}`: `video_list_blocks`, `video_search_blocks`,
 `video_create_project`, `video_get_doc`, `video_apply_ops`,
 `video_propose_variants`, `video_upload_asset`, `video_finalize_asset`, `video_snapshot`,
 `video_export`, and `video_export_status` when offered by the connected
