@@ -74,7 +74,7 @@ discovers video blocks, creates a project, opens the editor, applies
 revision-aware ops, uploads real assets, checks frames, proposes variants, and
 exports.
 
-The server lists `find`, `show`, `create`, `check`, `taste_recall` and `more`. The video tools are reached through `more {tool, arguments}`: `video_list_blocks`, `video_search_blocks`,
+The server lists `find`, `show`, `create`, `check`, `taste_recall`, `taste_learn` and `more`. The video tools are reached through `more {tool, arguments}`: `video_list_blocks`, `video_search_blocks`,
 `video_create_project`, `video_get_doc`, `video_apply_ops`,
 `video_propose_variants`, `video_upload_asset`, `video_finalize_asset`, `video_snapshot`,
 `video_export`, and `video_export_status` when offered by the connected

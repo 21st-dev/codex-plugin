@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "21st",
-  "version": "0.7.2",
+  "version": "0.7.3",
   "description": "Give your agent taste. Find real UI components, themes and landing page sections with their code, pick from previews, check UI code against one set of design rules, and draw screens on canvases.",
   "author": {
     "name": "21st.dev",
@@ -100,7 +100,7 @@
         "commerce_description": "This plugin does not sell products or process payments."
       },
       "publication": {
-        "release_notes": "Version 0.7.2 reads the Taste you saved on 21st.dev through the 21st MCP server, so it needs nothing installed."
+        "release_notes": "Version 0.7.3 starts from real products close to what you build while your Taste is still small, and saves what you say you like or dislike."
       }
     },
     "ai.capy": {
